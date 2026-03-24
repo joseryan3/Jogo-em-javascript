@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <header>
+
+    </header>
+    <main class="principal">
+        <section>
+            <h1>JOGO DA PALAVRA</h1>
+            <h4>Tente adivinhar</h4>
+            <div id="dica">
+            </div>
+        </section>
+        <button onclick="Game()">Comece a jogar</button>
+
+    </main>
+
+
+    <script>
+
+        const dica = ["Dica 1: É conhecido como o “rei da selva”.<br>",
+            "Dica 2: É um animal grande, tem tromba e vive na África e Ásia.",
+            "Dica 3: É preto e branco e parece estar sempre usando um “terno.”",
+            "Dica 4: Vivo na água e na terra, tenho pele verde e salto grandes distâncias.",
+            "Dica 5: Sou um mamífero marinho muito inteligente e adoro brincar nas ondas.",
+
+
+
+
+        ]
+        const palavras = ["Leão", "Elefante", "Pinguim", "Sapo", "Golfinho"]
+
+
+        for (x = 0; x < dica.length; x++) {
+            document.getElementById("dica").innerHTML += "<h3>" + dica[x] + "</h3>"
+
+
+        }
+
+        function Game() {
+
+            let tentativa = 1;
+            let acertou = false;
+            let y = 0;
+
+            while (y < palavras.length) {
+
+                while (tentativa <= 3 && !acertou) {
+                    let resposta = prompt("Dica: " + dica[y] + " \nDigite a Resposta:")
+
+                    if (resposta == palavras[y]) {
+                        alert("Resposta certa!");
+                        acertou = true;
+                    } else {
+
+                        if (tentativa < 3) {
+                            alert("Errou casca de bala! Tente de novo. Tentativa: " + tentativa + "/3");
+                        } else {
+                            alert("Suas chances acabaram! A resposta era: " + palavras[y]);
+                        }
+                        tentativa++;
+
+                    }
+                }
+                console.log(y)
+                tentativa = 1;
+                acertou = false;
+                y++
+
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
